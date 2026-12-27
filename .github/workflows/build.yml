@@ -1,0 +1,46 @@
+name: Build and release
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y build-essential pkg-config lv2-dev lilv-utils sordi
+      - name: Build and smoke test
+        run: make check
+      - name: Validate LV2 metadata
+        run: lv2_validate build/dub-spring.lv2/manifest.ttl build/dub-spring.lv2/dub-spring.ttl
+      - name: Package bundle
+        run: tar -czf dub-spring-lv2-linux-x86_64.tar.gz -C build dub-spring.lv2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dub-spring-lv2-linux-x86_64
+          path: dub-spring-lv2-linux-x86_64.tar.gz
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: linux
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dub-spring-lv2-linux-x86_64
+          path: dist
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/dub-spring-lv2-linux-x86_64.tar.gz

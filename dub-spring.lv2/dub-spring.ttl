@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-only
+@prefix doap:  <http://usefulinc.com/ns/doap#> .
+@prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+
+<urn:lv2-plugins:dub-spring>
+    a lv2:ReverbPlugin ;
+    doap:name "Dub Spring" ;
+    doap:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
+    lv2:port
+        [ a lv2:AudioPort, lv2:InputPort ;
+          lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "Input L" ],
+        [ a lv2:AudioPort, lv2:InputPort ;
+          lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "Input R" ],
+        [ a lv2:AudioPort, lv2:OutputPort ;
+          lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Output L" ],
+        [ a lv2:AudioPort, lv2:OutputPort ;
+          lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Output R" ],
+        [ a lv2:ControlPort, lv2:InputPort ;
+          lv2:index 4 ; lv2:symbol "decay" ; lv2:name "Decay" ;
+          lv2:default 2.0 ; lv2:minimum 0.2 ; lv2:maximum 8.0 ; units:unit units:s ],
+        [ a lv2:ControlPort, lv2:InputPort ;
+          lv2:index 5 ; lv2:symbol "damping" ; lv2:name "Damping" ;
+          lv2:default 35 ; lv2:minimum 0 ; lv2:maximum 100 ; units:unit units:pc ],
+        [ a lv2:ControlPort, lv2:InputPort ;
+          lv2:index 6 ; lv2:symbol "drip" ; lv2:name "Drip" ;
+          lv2:default 60 ; lv2:minimum 0 ; lv2:maximum 100 ; units:unit units:pc ],
+        [ a lv2:ControlPort, lv2:InputPort ;
+          lv2:index 7 ; lv2:symbol "drive" ; lv2:name "Drive" ;
+          lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 24 ; units:unit units:db ],
+        [ a lv2:ControlPort, lv2:InputPort ;
+          lv2:index 8 ; lv2:symbol "width" ; lv2:name "Width" ;
+          lv2:default 100 ; lv2:minimum 0 ; lv2:maximum 100 ; units:unit units:pc ],
+        [ a lv2:ControlPort, lv2:InputPort ;
+          lv2:index 9 ; lv2:symbol "mix" ; lv2:name "Dry / Wet" ;
+          lv2:default 100 ; lv2:minimum 0 ; lv2:maximum 100 ; units:unit units:pc ] .
