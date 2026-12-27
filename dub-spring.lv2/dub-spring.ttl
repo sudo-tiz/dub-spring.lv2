@@ -1,23 +1,45 @@
 # SPDX-License-Identifier: GPL-3.0-only
 @prefix doap:  <http://usefulinc.com/ns/doap#> .
 @prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix pg:    <http://lv2plug.in/ns/ext/port-groups#> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix spring: <urn:lv2-plugins:dub-spring#> .
+
+spring:stereo_in
+    a pg:StereoGroup, pg:InputGroup ;
+    lv2:symbol "stereo_in" ;
+    rdfs:label "Stereo Input" ;
+    pg:element [ lv2:index 0 ; lv2:designation pg:left ],
+               [ lv2:index 1 ; lv2:designation pg:right ] .
+
+spring:stereo_out
+    a pg:StereoGroup, pg:OutputGroup ;
+    lv2:symbol "stereo_out" ;
+    rdfs:label "Stereo Output" ;
+    pg:element [ lv2:index 0 ; lv2:designation pg:left ],
+               [ lv2:index 1 ; lv2:designation pg:right ] .
 
 <urn:lv2-plugins:dub-spring>
     a lv2:ReverbPlugin ;
     doap:name "Dub Spring" ;
     doap:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
+    pg:mainInput spring:stereo_in ;
+    pg:mainOutput spring:stereo_out ;
     lv2:port
         [ a lv2:AudioPort, lv2:InputPort ;
-          lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "Input L" ],
+          lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "Input L" ;
+          pg:group spring:stereo_in ; lv2:designation pg:left ],
         [ a lv2:AudioPort, lv2:InputPort ;
-          lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "Input R" ],
+          lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "Input R" ;
+          pg:group spring:stereo_in ; lv2:designation pg:right ],
         [ a lv2:AudioPort, lv2:OutputPort ;
-          lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Output L" ],
+          lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Output L" ;
+          pg:group spring:stereo_out ; lv2:designation pg:left ],
         [ a lv2:AudioPort, lv2:OutputPort ;
-          lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Output R" ],
+          lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Output R" ;
+          pg:group spring:stereo_out ; lv2:designation pg:right ],
         [ a lv2:ControlPort, lv2:InputPort ;
           lv2:index 4 ; lv2:symbol "decay" ; lv2:name "Decay" ;
           lv2:default 2.0 ; lv2:minimum 0.2 ; lv2:maximum 8.0 ; units:unit units:s ],
@@ -35,4 +57,7 @@
           lv2:default 100 ; lv2:minimum 0 ; lv2:maximum 100 ; units:unit units:pc ],
         [ a lv2:ControlPort, lv2:InputPort ;
           lv2:index 9 ; lv2:symbol "mix" ; lv2:name "Dry / Wet" ;
+          lv2:default 100 ; lv2:minimum 0 ; lv2:maximum 100 ; units:unit units:pc ],
+        [ a lv2:ControlPort, lv2:InputPort ;
+          lv2:index 10 ; lv2:symbol "output" ; lv2:name "Output Level" ;
           lv2:default 100 ; lv2:minimum 0 ; lv2:maximum 100 ; units:unit units:pc ] .

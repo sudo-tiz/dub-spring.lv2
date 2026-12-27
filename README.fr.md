@@ -1,38 +1,32 @@
 # Dub Spring
 
-Réverbe stéréo LV2 au caractère ressort pour les sessions dub. Utilise-la en send/return ou en insert, puis mappe ses commandes sur ton contrôleur MIDI depuis le DAW.
-
-[English](README.md)
+Réverbe stéréo LV2 algorithmique au caractère ressort, en insertion ou en envoi/retour. [English](README.md)
 
 ## Installation
 
-### Depuis une release
-
-Télécharge `dub-spring-lv2-linux-x86_64.tar.gz` depuis la page GitHub Releases du projet, puis extrais l’archive dans ton dossier de plugins LV2 :
+Télécharger `dub-spring-lv2-linux-x86_64.tar.gz` depuis GitHub Releases, puis l’extraire :
 
 ```sh
 mkdir -p ~/.lv2
 tar -xzf dub-spring-lv2-linux-x86_64.tar.gz -C ~/.lv2
 ```
 
-### Depuis les sources
-
-Sous Debian ou Ubuntu :
+Ou compiler depuis les sources sous Debian/Ubuntu :
 
 ```sh
 sudo apt install build-essential pkg-config lv2-dev
 make install
 ```
 
-Rescanne les plugins dans ton DAW et charge **Dub Spring** sur un retour d’effet.
+Actualiser les plugins et charger Dub Spring sur un retour d’effet.
 
 ## Commandes
 
-- **Decay** — longueur de la traîne
-- **Damping** — assombrit la traîne
-- **Drip** — règle la dispersion du caractère ressort
-- **Drive** — sature le signal qui entre dans la réverbe
-- **Width** — largeur stéréo
-- **Dry / Wet** — réglé à 100 % wet par défaut pour un usage send/return
+- **Decay / Damping** : durée et tonalité de la traîne.
+- **Drip** : modes résonants et dispersion du ressort.
+- **Drive** : saturation de l’entrée.
+- **Width** : largeur stéréo.
+- **Dry / Wet** : réglé à 100 % d’effet par défaut pour un usage en envoi/retour.
+- **Output Level** : niveau de sortie.
 
-Sous licence GPL-3.0-only. Voir [LICENSE](LICENSE).
+Licence : GPL-3.0-only. Voir [LICENSE](LICENSE).
