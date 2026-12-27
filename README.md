@@ -1,5 +1,7 @@
 # Dub Spring
 
+![Dub Spring in Carla](dub-spring_in_carla.png)
+
 Algorithmic stereo LV2 spring-style reverb for a send/return or insert. [Français](README.fr.md)
 
 ## Install

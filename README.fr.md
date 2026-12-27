@@ -1,5 +1,7 @@
 # Dub Spring
 
+![Dub Spring dans Carla](dub-spring_in_carla.png)
+
 Réverbe stéréo LV2 algorithmique au caractère ressort, en insertion ou en envoi/retour. [English](README.md)
 
 ## Installation
