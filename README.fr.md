@@ -33,4 +33,8 @@ Actualiser les plugins et charger Dub Spring sur un retour d’effet.
 - **Dry / Wet** : réglé à 100 % d’effet par défaut pour un usage en envoi/retour.
 - **Output Level** : niveau de sortie.
 
+### Presets
+
+Sélectionner **Classic Spring**, **Short Drip**, **Deep Dub** ou **Bright Splash** dans l’hôte (par exemple Carla ou Ardour). Les presets sont réglés à 100 % d’effet pour un envoi/retour ; diminuer **Dry / Wet** en insertion.
+
 Licence : GPL-3.0-only. Voir [LICENSE](LICENSE).

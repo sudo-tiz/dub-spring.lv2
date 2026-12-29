@@ -5,7 +5,7 @@ LV2DIR ?= $(HOME)/.lv2
 BUNDLE = build/dub-spring.lv2
 
 .PHONY: all check install clean
-all: $(BUNDLE)/dub_spring.so $(BUNDLE)/manifest.ttl $(BUNDLE)/dub-spring.ttl $(BUNDLE)/LICENSE
+all: $(BUNDLE)/dub_spring.so $(BUNDLE)/manifest.ttl $(BUNDLE)/dub-spring.ttl $(BUNDLE)/presets.ttl $(BUNDLE)/LICENSE
 
 $(BUNDLE):
 	mkdir -p $@
@@ -17,6 +17,9 @@ $(BUNDLE)/manifest.ttl: dub-spring.lv2/manifest.ttl | $(BUNDLE)
 	cp $< $@
 
 $(BUNDLE)/dub-spring.ttl: dub-spring.lv2/dub-spring.ttl | $(BUNDLE)
+	cp $< $@
+
+$(BUNDLE)/presets.ttl: dub-spring.lv2/presets.ttl | $(BUNDLE)
 	cp $< $@
 
 $(BUNDLE)/LICENSE: LICENSE | $(BUNDLE)

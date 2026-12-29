@@ -33,4 +33,8 @@ Rescan plugins and load Dub Spring on an effect return.
 - **Dry / Wet**: defaults to 100% wet for send/return use.
 - **Output Level**: output trim.
 
+### Presets
+
+Select **Classic Spring**, **Short Drip**, **Deep Dub**, or **Bright Splash** in the host (such as Carla or Ardour). Presets are 100% wet for send/return use; lower **Dry / Wet** for an insert.
+
 License: GPL-3.0-only. See [LICENSE](LICENSE).

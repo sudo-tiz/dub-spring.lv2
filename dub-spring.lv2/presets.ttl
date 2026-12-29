@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: GPL-3.0-only
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:lv2-plugins:dub-spring:preset:classic-spring>
+    a pset:Preset ;
+    lv2:appliesTo <urn:lv2-plugins:dub-spring> ;
+    rdfs:label "Classic Spring" ;
+    lv2:port
+        [ lv2:symbol "decay" ; pset:value "2"^^xsd:float ],
+        [ lv2:symbol "damping" ; pset:value "35"^^xsd:float ],
+        [ lv2:symbol "drip" ; pset:value "60"^^xsd:float ],
+        [ lv2:symbol "drive" ; pset:value "0"^^xsd:float ],
+        [ lv2:symbol "width" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "output" ; pset:value "100"^^xsd:float ] .
+
+<urn:lv2-plugins:dub-spring:preset:short-drip>
+    a pset:Preset ;
+    lv2:appliesTo <urn:lv2-plugins:dub-spring> ;
+    rdfs:label "Short Drip" ;
+    lv2:port
+        [ lv2:symbol "decay" ; pset:value "0.8"^^xsd:float ],
+        [ lv2:symbol "damping" ; pset:value "25"^^xsd:float ],
+        [ lv2:symbol "drip" ; pset:value "85"^^xsd:float ],
+        [ lv2:symbol "drive" ; pset:value "2"^^xsd:float ],
+        [ lv2:symbol "width" ; pset:value "75"^^xsd:float ],
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "output" ; pset:value "85"^^xsd:float ] .
+
+<urn:lv2-plugins:dub-spring:preset:deep-dub>
+    a pset:Preset ;
+    lv2:appliesTo <urn:lv2-plugins:dub-spring> ;
+    rdfs:label "Deep Dub" ;
+    lv2:port
+        [ lv2:symbol "decay" ; pset:value "4"^^xsd:float ],
+        [ lv2:symbol "damping" ; pset:value "60"^^xsd:float ],
+        [ lv2:symbol "drip" ; pset:value "55"^^xsd:float ],
+        [ lv2:symbol "drive" ; pset:value "3"^^xsd:float ],
+        [ lv2:symbol "width" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "output" ; pset:value "80"^^xsd:float ] .
+
+<urn:lv2-plugins:dub-spring:preset:bright-splash>
+    a pset:Preset ;
+    lv2:appliesTo <urn:lv2-plugins:dub-spring> ;
+    rdfs:label "Bright Splash" ;
+    lv2:port
+        [ lv2:symbol "decay" ; pset:value "2.5"^^xsd:float ],
+        [ lv2:symbol "damping" ; pset:value "15"^^xsd:float ],
+        [ lv2:symbol "drip" ; pset:value "90"^^xsd:float ],
+        [ lv2:symbol "drive" ; pset:value "1"^^xsd:float ],
+        [ lv2:symbol "width" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "output" ; pset:value "80"^^xsd:float ] .

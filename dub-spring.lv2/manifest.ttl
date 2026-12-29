@@ -1,8 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-only
 @prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <urn:lv2-plugins:dub-spring>
     a lv2:Plugin ;
     lv2:binary <dub_spring.so> ;
     rdfs:seeAlso <dub-spring.ttl> .
+
+<urn:lv2-plugins:dub-spring:preset:classic-spring>
+    a pset:Preset ; lv2:appliesTo <urn:lv2-plugins:dub-spring> ; rdfs:seeAlso <presets.ttl> .
+<urn:lv2-plugins:dub-spring:preset:short-drip>
+    a pset:Preset ; lv2:appliesTo <urn:lv2-plugins:dub-spring> ; rdfs:seeAlso <presets.ttl> .
+<urn:lv2-plugins:dub-spring:preset:deep-dub>
+    a pset:Preset ; lv2:appliesTo <urn:lv2-plugins:dub-spring> ; rdfs:seeAlso <presets.ttl> .
+<urn:lv2-plugins:dub-spring:preset:bright-splash>
+    a pset:Preset ; lv2:appliesTo <urn:lv2-plugins:dub-spring> ; rdfs:seeAlso <presets.ttl> .
